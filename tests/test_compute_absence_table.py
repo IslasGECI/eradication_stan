@@ -1,19 +1,20 @@
 import pandas as pd
 
 from eradication_stan.compute_absence_table import (
-    compute_absence_table,
+    xxcompute_absence_table,
     compute_posterior_distribution,
     compute_absence_row,
 )
 
 traps_effort_captures_df = pd.read_csv("tests/data/esfuerzo_capturas_mensuales_gatos_socorro.csv")
 initial_parameters_path = "tests/data/init.json"
+model_file = "cat_eradication_traps"
 
 
 def test_compute_absence_table():
     months_to_iterate = 10
-    obtained = compute_absence_table(
-        traps_effort_captures_df, months_to_iterate, initial_parameters_path
+    obtained = xxcompute_absence_table(
+        traps_effort_captures_df, months_to_iterate, initial_parameters_path, model_file
     )
     assert isinstance(obtained, pd.DataFrame)
     expected_shape = (months_to_iterate + len(traps_effort_captures_df), 5)
@@ -22,9 +23,6 @@ def test_compute_absence_table():
     obtained_last_date = pd.to_datetime(obtained.Fecha.iloc[-1])
     assert obtained_last_date > last_date_from_raw_data
     assert all(isinstance(value, str) for value in obtained["Fecha"].values)
-
-
-model_file = "cat_eradication_traps"
 
 
 def test_compute_posterior_distribution():
