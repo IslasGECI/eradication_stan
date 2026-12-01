@@ -1,6 +1,6 @@
 from eradication_stan.build_model import build_model
 from eradication_stan.run_predictions import run_predictions
-from eradication_stan.compute_absence_table import xxcompute_absence_table
+from eradication_stan.compute_absence_table import compute_absence_table
 
 from enum import StrEnum
 from fastapi import FastAPI, UploadFile, File, Form
@@ -84,7 +84,7 @@ async def api_compute_absence_probability_table(
     data_df = pd.read_csv(data_path.filename)
     initial_parameters_filename = initial_parameters_path.filename
     model_file = "cat_eradication_traps"
-    table_df = xxcompute_absence_table(
+    table_df = compute_absence_table(
         data_df, months_to_iterate, initial_parameters_filename, model_file
     )
     _delete_uploaded_files(data_path.filename, initial_parameters_filename)
