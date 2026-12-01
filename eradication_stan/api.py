@@ -71,8 +71,8 @@ async def api_compute_eradication_bayesian_model_results(
     return predictions.to_dict(orient="records")
 
 
-@api.post("/compute_absence_probaility_table")
-async def api_compute_absence_probaility_table(
+@api.post("/compute_absence_probability_table")
+async def api_compute_absence_probability_table(
     data_path: UploadFile = File(...),
     initial_parameters_path: UploadFile = File(...),
     months_to_iterate: int = Form(...),

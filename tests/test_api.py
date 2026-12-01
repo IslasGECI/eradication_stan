@@ -100,7 +100,7 @@ def test_api_compute_eradication_bayesian_model_results():
     gtt.if_exist_remove(obtained_compiled_file)
 
 
-def test_api_compute_absence_probaility_table():
+def test_api_compute_absence_probability_table():
     effort_captures_path = "tests/data/esfuerzo_capturas_mensuales_gatos_socorro.csv"
     initial_parameters_path = "tests/data/init_with_cameras.json"
 
@@ -112,7 +112,7 @@ def test_api_compute_absence_probaility_table():
     months_to_iterate = 10
 
     request = {
-        "url": "/compute_absence_probaility_table",
+        "url": "/compute_absence_probability_table",
         "files": {
             "data_path": (remote_data_path, file_like_effort_captures, "text/csv"),
             "initial_parameters_path": (
