@@ -85,6 +85,10 @@ def compute_absence_table_from_current_data(
 
 def compute_absence_row(traps_effort_captures_df, initial_parameters_filename):
     model_file = "cat_eradication_traps"
+    return xxcompute_absence_row(traps_effort_captures_df, initial_parameters_filename, model_file)
+
+
+def xxcompute_absence_row(traps_effort_captures_df, initial_parameters_filename, model_file):
     posterior = compute_posterior_distribution(
         traps_effort_captures_df, initial_parameters_filename, model_file
     )
