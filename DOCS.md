@@ -23,7 +23,7 @@ Parameters
 Returns
 - JSON array of result records, including `N0`, `r`, `traps_q`, `is_extinct`, `E_critical`, `is_progress`, `is_progress_from_births` and `n_birth`; `cameras_q` is included for `traps-and-cameras`.
 
-### POST /compute_absence_probaility_table/
+### POST /compute_absence_probability_table/
 
 Projects monthly trap-survey records and returns a table of future absence estimates.
 

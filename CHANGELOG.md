@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- `POST /compute_absence_probaility_table` returns a projected absence table with 95th-percentile population size and extinction probability from monthly trap-effort and capture records.
+- `POST /compute_absence_probability_table` returns a projected absence table with 95th-percentile population size and extinction probability from monthly trap-effort and capture records.
 
 ### Changed
 
