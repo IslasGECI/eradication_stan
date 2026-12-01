@@ -61,8 +61,9 @@ def append_next_effort_captures_row(traps_effort_captures_df_copy, captures, eff
     traps_effort_captures_df_copy.loc[len(traps_effort_captures_df_copy)] = new_row
 
 
-def compute_absence_table_from_current_data(traps_effort_captures_df, initial_parameters_filename):
-    model_file = "cat_eradication_traps"
+def xxcompute_absence_table_from_current_data(
+    traps_effort_captures_df, initial_parameters_filename, model_file
+):
     posterior = compute_posterior_distribution(
         traps_effort_captures_df, initial_parameters_filename, model_file
     )
@@ -80,6 +81,13 @@ def compute_absence_table_from_current_data(traps_effort_captures_df, initial_pa
     }
     first_part_dataframe = pd.DataFrame.from_dict(first_part_table)
     return first_part_dataframe
+
+
+def compute_absence_table_from_current_data(traps_effort_captures_df, initial_parameters_filename):
+    model_file = "cat_eradication_traps"
+    return xxcompute_absence_table_from_current_data(
+        traps_effort_captures_df, initial_parameters_filename, model_file
+    )
 
 
 def compute_absence_row(traps_effort_captures_df, initial_parameters_filename):
