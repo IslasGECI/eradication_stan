@@ -7,9 +7,10 @@ from eradication_stan.run_predictions import run_predictions
 from eradication_stan.build_model import build_model
 
 
-def compute_absence_table(traps_effort_captures_df, months_to_iterate, initial_parameters_filename):
+def xxcompute_absence_table(
+    traps_effort_captures_df, months_to_iterate, initial_parameters_filename, model_file
+):
     traps_effort_captures_df_copy = traps_effort_captures_df.copy()
-    model_file = "cat_eradication_traps"
     first_part_dataframe = compute_absence_table_from_current_data(
         traps_effort_captures_df, initial_parameters_filename, model_file
     )
@@ -39,6 +40,13 @@ def compute_absence_table(traps_effort_captures_df, months_to_iterate, initial_p
     full_table = pd.concat([first_part_dataframe, table])
     full_table.Fecha = full_table.Fecha.astype(str)
     return full_table
+
+
+def compute_absence_table(traps_effort_captures_df, months_to_iterate, initial_parameters_filename):
+    model_file = "cat_eradication_traps"
+    return xxcompute_absence_table(
+        traps_effort_captures_df, months_to_iterate, initial_parameters_filename, model_file
+    )
 
 
 def append_planned_captures_row(traps_effort_captures_df_copy, first_absence_row, effort):
