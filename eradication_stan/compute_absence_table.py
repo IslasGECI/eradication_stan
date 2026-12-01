@@ -9,9 +9,9 @@ from eradication_stan.build_model import build_model
 
 def compute_absence_table(traps_effort_captures_df, months_to_iterate, initial_parameters_filename):
     traps_effort_captures_df_copy = traps_effort_captures_df.copy()
-
-    first_part_dataframe = compute_absence_table_from_current_data(
-        traps_effort_captures_df, initial_parameters_filename
+    model_file = "cat_eradication_traps"
+    first_part_dataframe = xxcompute_absence_table_from_current_data(
+        traps_effort_captures_df, initial_parameters_filename, model_file
     )
 
     median_effort = traps_effort_captures_df_copy["Esfuerzo"].median()
