@@ -3,7 +3,7 @@ import pandas as pd
 from eradication_stan.compute_absence_table import (
     compute_absence_table,
     compute_posterior_distribution,
-    compute_absence_row,
+    xxcompute_absence_row,
 )
 
 traps_effort_captures_df = pd.read_csv("tests/data/esfuerzo_capturas_mensuales_gatos_socorro.csv")
@@ -24,8 +24,10 @@ def test_compute_absence_table():
     assert all(isinstance(value, str) for value in obtained["Fecha"].values)
 
 
+model_file = "cat_eradication_traps"
+
+
 def test_compute_posterior_distribution():
-    model_file = "cat_eradication_traps"
     obtained = compute_posterior_distribution(
         traps_effort_captures_df, initial_parameters_path, model_file
     )
@@ -39,7 +41,7 @@ def test_compute_posterior_distribution():
 
 
 def test_compute_absence_row():
-    obtained = compute_absence_row(traps_effort_captures_df, initial_parameters_path)
+    obtained = xxcompute_absence_row(traps_effort_captures_df, initial_parameters_path, model_file)
     expected_columns = set(
         ["Fecha", "Esfuerzo", "Capturas", "population_size_percentile_95", "extinct_probability"]
     )
