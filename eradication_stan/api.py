@@ -1,6 +1,9 @@
 from eradication_stan.build_model import build_model
 from eradication_stan.run_predictions import run_predictions
-from eradication_stan.compute_absence_table import compute_absence_table
+from eradication_stan.compute_absence_table import (
+    compute_absence_table,
+    compute_posterior_distribution_for_traps_effort_and_captures,
+)
 
 from enum import StrEnum
 from fastapi import FastAPI, UploadFile, File, Form
@@ -40,6 +43,22 @@ async def api_write_eradication_bayesian_model_results(
 class ModelName(StrEnum):
     traps = "traps"
     traps_and_cameras = "traps-and-cameras"
+
+
+@api.post("/compute_population_summary_of_captures_and_recruitment_model_for_traps")
+async def api_compute_population_summary_of_captures_and_recruitment_model_for_traps(
+    data_path: UploadFile = File(...),
+    initial_parameters_path: UploadFile = File(...),
+):
+    traps_df = pd.read_csv(data_path.file)
+    await write_uploaded_file(initial_parameters_path)
+    predictions = compute_posterior_distribution_for_traps_effort_and_captures(
+        traps_df, initial_parameters_path.filename, "cat_eradication_traps"
+    )
+
+    _delete_uploaded_files(data_path.filename, initial_parameters_path.filename)
+
+    return JSONResponse(content=predictions.to_dict(orient="records"))
 
 
 @api.post("/compute_eradication_bayesian_model_results")
