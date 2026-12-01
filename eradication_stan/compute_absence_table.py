@@ -24,14 +24,16 @@ def compute_absence_table(traps_effort_captures_df, months_to_iterate, initial_p
     ]
 
     table = pd.DataFrame(columns=table_columns)
-    first_absence_row = compute_absence_row(
-        traps_effort_captures_df_copy, initial_parameters_filename
+    first_absence_row = xxcompute_absence_row(
+        traps_effort_captures_df_copy, initial_parameters_filename, model_file
     )
     effort = traps_effort_captures_df_copy["Esfuerzo"].quantile(0.75)
     append_planned_captures_row(traps_effort_captures_df_copy, first_absence_row, effort)
 
     for _ in range(months_to_iterate):
-        new_row = compute_absence_row(traps_effort_captures_df_copy, initial_parameters_filename)
+        new_row = xxcompute_absence_row(
+            traps_effort_captures_df_copy, initial_parameters_filename, model_file
+        )
         table.loc[len(table)] = new_row
         append_zero_captures_row(traps_effort_captures_df_copy, median_effort)
     full_table = pd.concat([first_part_dataframe, table])
