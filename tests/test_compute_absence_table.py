@@ -38,6 +38,8 @@ def test_compute_posterior_distribution():
     )
     assert obtained_population_columns == expected_population_columns
 
+
+def test_compute_posterior_distribution_for_traps_and_cameras_effort_and_captures():
     cameras_effort_captures_df = pd.read_csv("tests/data/cameras_effort_and_detections.csv")
     model_file = "cat_eradication_traps_and_cameras"
     obtained = compute_posterior_distribution_for_traps_and_cameras_effort_and_captures(
