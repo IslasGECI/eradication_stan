@@ -2,7 +2,10 @@ import json
 import numpy as np
 import pandas as pd
 
-from cat_data_tools import transform_effort_captures_to_dict
+from cat_data_tools import (
+    transform_effort_captures_to_dict,
+    transform_effort_and_captures_from_cameras_and_traps_to_dict,
+)
 from eradication_stan.run_predictions import run_predictions
 from eradication_stan.build_model import build_model
 
@@ -113,6 +116,17 @@ def compute_posterior_distribution_for_traps_effort_and_captures(
 ):
     effort_captures_dict = transform_effort_captures_to_dict(
         traps_effort_captures_df, effort="traps_effort", captures="captures"
+    )
+    return compute_posterior_distribution_from_dict(
+        initial_parameters_filename, model_file, effort_captures_dict
+    )
+
+
+def compute_posterior_distribution_for_traps_and_cameras_effort_and_captures(
+    traps_effort_captures_df, cameras_effort_captures_df, initial_parameters_filename, model_file
+):
+    effort_captures_dict = transform_effort_and_captures_from_cameras_and_traps_to_dict(
+        traps_effort_captures_df, cameras_effort_captures_df
     )
     return compute_posterior_distribution_from_dict(
         initial_parameters_filename, model_file, effort_captures_dict
