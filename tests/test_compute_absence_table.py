@@ -2,7 +2,7 @@ import pandas as pd
 
 from eradication_stan.compute_absence_table import (
     compute_absence_table,
-    compute_posterior_distribution,
+    compute_posterior_distribution_for_traps_effort_and_captures,
     compute_absence_row,
 )
 
@@ -26,7 +26,7 @@ def test_compute_absence_table():
 
 
 def test_compute_posterior_distribution():
-    obtained = compute_posterior_distribution(
+    obtained = compute_posterior_distribution_for_traps_effort_and_captures(
         traps_effort_captures_df, initial_parameters_path, model_file
     )
     expected_rows = 1000

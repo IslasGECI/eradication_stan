@@ -67,7 +67,7 @@ def append_next_effort_captures_row(traps_effort_captures_df_copy, captures, eff
 def compute_absence_table_from_current_data(
     traps_effort_captures_df, initial_parameters_filename, model_file
 ):
-    posterior = compute_posterior_distribution(
+    posterior = compute_posterior_distribution_for_traps_effort_and_captures(
         traps_effort_captures_df, initial_parameters_filename, model_file
     )
     population_size_columns = extract_population_size_columns(posterior)
@@ -87,7 +87,7 @@ def compute_absence_table_from_current_data(
 
 
 def compute_absence_row(traps_effort_captures_df, initial_parameters_filename, model_file):
-    posterior = compute_posterior_distribution(
+    posterior = compute_posterior_distribution_for_traps_effort_and_captures(
         traps_effort_captures_df, initial_parameters_filename, model_file
     )
     population_size_columns = extract_population_size_columns(posterior)
@@ -108,12 +108,20 @@ def extract_population_size_columns(df):
     return [column for column in df.columns if column.startswith("N.")]
 
 
-def compute_posterior_distribution(
+def compute_posterior_distribution_for_traps_effort_and_captures(
     traps_effort_captures_df, initial_parameters_filename, model_file
 ):
     effort_captures_dict = transform_effort_captures_to_dict(
         traps_effort_captures_df, effort="traps_effort", captures="captures"
     )
+    return compute_posterior_distribution_from_dict(
+        initial_parameters_filename, model_file, effort_captures_dict
+    )
+
+
+def compute_posterior_distribution_from_dict(
+    initial_parameters_filename, model_file, effort_captures_dict
+):
     internal_json_path = "internal_effort_captures_to_stan.json"
     write_json(effort_captures_dict, internal_json_path)
 
