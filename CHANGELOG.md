@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `POST /compute_population_summary_of_captures_and_recruitment_model_for_traps` returns sampled population summaries for monthly trap-effort and capture records.
 - `POST /compute_absence_probability_table` returns a projected absence table with 95th-percentile population size and extinction probability from monthly trap-effort and capture records.
 
 ### Changed

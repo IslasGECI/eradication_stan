@@ -11,6 +11,17 @@ Parameters
 Returns
 - JSON array of result records, including `N0`, `r`, `q`, `is_extinct`, `E_critical`, `is_progress`, `is_progress_from_births` and `n_birth`.
 
+### POST /compute_population_summary_of_captures_and_recruitment_model_for_traps/
+
+Summarises the capture–recruitment model fitted to monthly trap-survey records and returns the sampled results.
+
+Parameters
+- `data_path`: uploaded CSV file holding `Esfuerzo`, `Capturas` and `Fecha`.
+- `initial_parameters_path`: uploaded JSON file holding starting values `N0`, `r` and `traps_q`.
+
+Returns
+- JSON array of sampled result records, including `N0`, `r`, `traps_q`, the per-period population sizes `N.1`…`N.T`, `is_extinct`, `E_critical`, `is_progress` and `is_progress_from_births`.
+
 ### POST /compute_eradication_bayesian_model_results/
 
 Runs the cat-eradication analysis on trap survey records, optionally with camera detections, and returns the sampled results.
