@@ -62,8 +62,9 @@ def append_next_effort_captures_row(traps_effort_captures_df_copy, captures, eff
 
 
 def compute_absence_table_from_current_data(traps_effort_captures_df, initial_parameters_filename):
-    posterior = compute_posterior_distribution(
-        traps_effort_captures_df, initial_parameters_filename
+    model_file = "cat_eradication_traps"
+    posterior = xxcompute_posterior_distribution(
+        traps_effort_captures_df, initial_parameters_filename, model_file
     )
     population_size_columns = extract_population_size_columns(posterior)
     first_part_table = {
@@ -82,8 +83,9 @@ def compute_absence_table_from_current_data(traps_effort_captures_df, initial_pa
 
 
 def compute_absence_row(traps_effort_captures_df, initial_parameters_filename):
-    posterior = compute_posterior_distribution(
-        traps_effort_captures_df, initial_parameters_filename
+    model_file = "cat_eradication_traps"
+    posterior = xxcompute_posterior_distribution(
+        traps_effort_captures_df, initial_parameters_filename, model_file
     )
     population_size_columns = extract_population_size_columns(posterior)
     last_population_size_column = population_size_columns[-1]
