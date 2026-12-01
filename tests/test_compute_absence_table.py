@@ -21,6 +21,7 @@ def test_compute_absence_table():
     last_date_from_raw_data = pd.to_datetime(traps_effort_captures_df.Fecha.iloc[-1])
     obtained_last_date = pd.to_datetime(obtained.Fecha.iloc[-1])
     assert obtained_last_date > last_date_from_raw_data
+    assert all(isinstance(value, str) for value in obtained["Fecha"].values)
 
 
 def test_compute_posterior_distribution():
