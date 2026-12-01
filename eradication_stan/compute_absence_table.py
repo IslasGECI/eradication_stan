@@ -34,7 +34,9 @@ def compute_absence_table(traps_effort_captures_df, months_to_iterate, initial_p
         new_row = compute_absence_row(traps_effort_captures_df_copy, initial_parameters_filename)
         table.loc[len(table)] = new_row
         append_zero_captures_row(traps_effort_captures_df_copy, median_effort)
-    return pd.concat([first_part_dataframe, table])
+    full_table = pd.concat([first_part_dataframe, table])
+    full_table.Fecha = full_table.Fecha.astype(str)
+    return full_table
 
 
 def append_planned_captures_row(traps_effort_captures_df_copy, first_absence_row, effort):

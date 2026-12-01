@@ -4,6 +4,7 @@ from eradication_stan.compute_absence_table import compute_absence_table
 
 from enum import StrEnum
 from fastapi import FastAPI, UploadFile, File, Form
+from fastapi.responses import JSONResponse
 from pathlib import Path
 import pandas as pd
 
@@ -85,7 +86,7 @@ async def api_compute_absence_probability_table(
     table_df = compute_absence_table(data_df, months_to_iterate, initial_parameters_filename)
     _delete_uploaded_files(data_path.filename, initial_parameters_filename)
 
-    return table_df.to_dict(orient="records")
+    return JSONResponse(content=table_df.to_dict(orient="records"))
 
 
 async def select_model(model_file):
