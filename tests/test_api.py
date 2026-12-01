@@ -8,6 +8,37 @@ import geci_test_tools as gtt
 client = TestClient(api)
 
 
+def test_api_compute_population_summary_of_captures_and_recruitment_model_for_traps():
+    traps_effort_captures_path = "tests/data/esfuerzo_capturas_mensuales_gatos_socorro.csv"
+    initial_parameters_path = "tests/data/init_with_cameras.json"
+
+    file_like_data = load_file_on_buffer(traps_effort_captures_path)
+    file_like_init = load_file_on_buffer(initial_parameters_path)
+
+    remote_data_path = "data.csv"
+    remote_initial_parameters_path = "init.json"
+
+    request = {
+        "url": "/compute_population_summary_of_captures_and_recruitment_model_for_traps",
+        "files": {
+            "data_path": (remote_data_path, file_like_data, "text/csv"),
+            "initial_parameters_path": (
+                remote_initial_parameters_path,
+                file_like_init,
+                "application/json",
+            ),
+        },
+    }
+
+    response = client.post(**request)
+    assert response.status_code == 200
+    content = response.json()
+    assert "traps_q" in content[0]
+    gtt.assert_not_exist(remote_data_path)
+    gtt.assert_not_exist(remote_initial_parameters_path)
+    gtt.if_exist_remove("cat_eradication_traps")
+
+
 def test_api_write_eradication_bayesian_model_results():
     real_data_path = "tests/data/data.json"
     initial_parameters_path = "tests/data/init.json"
