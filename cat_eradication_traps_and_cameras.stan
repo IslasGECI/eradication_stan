@@ -6,14 +6,14 @@ data {
   vector<lower=1>[T] cameras_effort;
 }
 transformed data {
-  real min_N = 1e-6;      // Minimum allowed population size
-  real min_traps_effort = 2000; // Minimum allowed traps effort
-  real min_cameras_effort = 3000; // Minimum allowed cameras effort
+  real min_N = 1e-6;                               // Minimum allowed population size
+  real mean_traps_effort = mean(traps_effort);     // Minimum allowed traps effort
+  real mean_cameras_effort = mean(cameras_effort); // Minimum allowed cameras effort
 }
 parameters {
-  real<lower=70> N0;              // Initial population size
-  real<lower=5e-2, upper=1> r;    // Natural growth rate
-  real<lower=1e-7, upper=1e-4> traps_q; // Traps capturability
+  real<lower=70> N0;                      // Initial population size
+  real<lower=5e-2, upper=1> r;            // Natural growth rate
+  real<lower=1e-7, upper=1e-4> traps_q;   // Traps capturability
   real<lower=1e-7, upper=1e-4> cameras_q; // Cameras detectability
 }
 transformed parameters {
@@ -34,16 +34,16 @@ transformed parameters {
         && captures[t]           < 1
         && detections[t - 1]     < 1
         && detections[t]         < 1
-        && traps_effort[t - 1]   > min_traps_effort
-        && traps_effort[t]       > min_traps_effort
-        && cameras_effort[t - 1] > min_cameras_effort
-        && cameras_effort[t]     > min_cameras_effort
+        && traps_effort[t - 1]   > mean_traps_effort
+        && traps_effort[t]       > mean_traps_effort
+        && cameras_effort[t - 1] > mean_cameras_effort
+        && cameras_effort[t]     > mean_cameras_effort
         && N[t + 1] < 1) {
       N[t + 1] = min_N;
     }
     // With too little effort, zero captures do not prove absence: keep at
     // least one individual alive.
-    if (traps_effort[t] <= min_traps_effort) {
+    if (traps_effort[t] <= mean_traps_effort) {
       N[t + 1] = fmax(N[t + 1] + 1, min_N + 1);
     }
     // Never let the population fall below the numerical floor.
