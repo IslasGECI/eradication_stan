@@ -9,19 +9,23 @@ client = TestClient(api)
 
 
 def test_api_compute_population_summary_of_captures_and_recruitment_model_for_cameras_and_traps():
-    traps_effort_captures_path = "tests/data/cameras_effort_and_detections.csv"
+    traps_effort_captures_path = "tests/data/esfuerzo_capturas_mensuales_gatos_socorro.csv"
+    cameras_effort_captures_path = "tests/data/cameras_effort_and_detections.csv"
     initial_parameters_path = "tests/data/init_with_cameras.json"
 
-    file_like_data = load_file_on_buffer(traps_effort_captures_path)
+    cameras_like_buffer = load_file_on_buffer(cameras_effort_captures_path)
+    traps_like_buffer = load_file_on_buffer(traps_effort_captures_path)
     file_like_init = load_file_on_buffer(initial_parameters_path)
 
-    remote_data_path = "data.csv"
+    remote_traps_path = "traps.csv"
+    remote_cameras_path = "cameras.csv"
     remote_initial_parameters_path = "init.json"
 
     request = {
         "url": "/compute_population_summary_of_captures_and_recruitment_model_for_cameras_and_traps",
         "files": {
-            "data_path": (remote_data_path, file_like_data, "text/csv"),
+            "traps_file": (remote_traps_path, traps_like_buffer, "text/csv"),
+            "cameras_file": (remote_cameras_path, cameras_like_buffer, "text/csv"),
             "initial_parameters_path": (
                 remote_initial_parameters_path,
                 file_like_init,
@@ -35,7 +39,7 @@ def test_api_compute_population_summary_of_captures_and_recruitment_model_for_ca
     content = response.json()
     assert "traps_q" in content[0]
     assert "cameras_q" in content[0]
-    gtt.assert_not_exist(remote_data_path)
+    gtt.assert_not_exist(remote_traps_path)
     gtt.assert_not_exist(remote_initial_parameters_path)
     gtt.if_exist_remove("cat_eradication_traps_and_cameras")
 
