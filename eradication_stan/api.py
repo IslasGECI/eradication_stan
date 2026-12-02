@@ -10,6 +10,7 @@ from fastapi import FastAPI, UploadFile, File, Form
 from fastapi.responses import JSONResponse
 from pathlib import Path
 import pandas as pd
+from io import BytesIO
 
 api = FastAPI()
 
@@ -50,7 +51,9 @@ async def api_compute_population_summary_of_captures_and_recruitment_model_for_t
     data_path: UploadFile = File(...),
     initial_parameters_path: UploadFile = File(...),
 ):
-    traps_df = pd.read_csv(data_path.file)
+    traps_effort_captures_buffer = BytesIO(await data_path.read())
+    traps_df = pd.read_csv(traps_effort_captures_buffer)
+
     await write_uploaded_file(initial_parameters_path)
     predictions = compute_posterior_distribution_for_traps_effort_and_captures(
         traps_df, initial_parameters_path.filename, "cat_eradication_traps"
@@ -97,10 +100,10 @@ async def api_compute_absence_probability_table(
     initial_parameters_path: UploadFile = File(...),
     months_to_iterate: int = Form(...),
 ):
-    await write_uploaded_file(data_path)
     await write_uploaded_file(initial_parameters_path)
 
-    data_df = pd.read_csv(data_path.filename)
+    traps_effort_captures_buffer = BytesIO(await data_path.read())
+    data_df = pd.read_csv(traps_effort_captures_buffer)
     initial_parameters_filename = initial_parameters_path.filename
     model_file = "cat_eradication_traps"
     table_df = compute_absence_table(
