@@ -57,7 +57,7 @@ def test_api_compute_population_summary_of_captures_and_recruitment_model_for_tr
     request = {
         "url": "/compute_population_summary_of_captures_and_recruitment_model_for_traps",
         "files": {
-            "data_path": (remote_data_path, file_like_data, "text/csv"),
+            "traps_file": (remote_data_path, file_like_data, "text/csv"),
             "initial_parameters_path": (
                 remote_initial_parameters_path,
                 file_like_init,

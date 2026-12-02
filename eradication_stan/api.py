@@ -16,6 +16,51 @@ from io import BytesIO
 api = FastAPI()
 
 
+@api.post("/compute_population_summary_of_captures_and_recruitment_model_for_traps")
+async def api_compute_population_summary_of_captures_and_recruitment_model_for_traps(
+    traps_file: UploadFile = File(...),
+    initial_parameters_path: UploadFile = File(...),
+):
+    traps_effort_captures_df = await read_csv_buffer(traps_file)
+
+    await write_uploaded_file(initial_parameters_path)
+    predictions = compute_posterior_distribution_for_traps_effort_and_captures(
+        traps_effort_captures_df, initial_parameters_path.filename, "cat_eradication_traps"
+    )
+
+    _delete_uploaded_files(traps_file.filename, initial_parameters_path.filename)
+
+    return JSONResponse(content=predictions.to_dict(orient="records"))
+
+
+@api.post("/compute_population_summary_of_captures_and_recruitment_model_for_cameras_and_traps")
+async def api_compute_population_summary_of_captures_and_recruitment_model_for_cameras_and_traps(
+    traps_file: UploadFile = File(...),
+    cameras_file: UploadFile = File(...),
+    initial_parameters_path: UploadFile = File(...),
+):
+    traps_effort_captures_df = await read_csv_buffer(traps_file)
+    cameras_effort_captures_df = await read_csv_buffer(cameras_file)
+
+    await write_uploaded_file(initial_parameters_path)
+    predictions = compute_posterior_distribution_for_traps_and_cameras_effort_and_captures(
+        traps_effort_captures_df,
+        cameras_effort_captures_df,
+        initial_parameters_path.filename,
+        "cat_eradication_traps_and_cameras",
+    )
+
+    _delete_uploaded_files(traps_file.filename, initial_parameters_path.filename)
+
+    return JSONResponse(content=predictions.to_dict(orient="records"))
+
+
+async def read_csv_buffer(traps_file):
+    traps_effort_captures_buffer = BytesIO(await traps_file.read())
+    traps_effort_captures_df = pd.read_csv(traps_effort_captures_buffer)
+    return traps_effort_captures_df
+
+
 @api.post("/write_eradication_bayesian_model_results")
 async def api_write_eradication_bayesian_model_results(
     data_path: UploadFile = File(...), initial_parameters_path: UploadFile = File(...)
@@ -45,49 +90,6 @@ async def api_write_eradication_bayesian_model_results(
 class ModelName(StrEnum):
     traps = "traps"
     traps_and_cameras = "traps-and-cameras"
-
-
-@api.post("/compute_population_summary_of_captures_and_recruitment_model_for_traps")
-async def api_compute_population_summary_of_captures_and_recruitment_model_for_traps(
-    data_path: UploadFile = File(...),
-    initial_parameters_path: UploadFile = File(...),
-):
-    traps_effort_captures_buffer = BytesIO(await data_path.read())
-    traps_df = pd.read_csv(traps_effort_captures_buffer)
-
-    await write_uploaded_file(initial_parameters_path)
-    predictions = compute_posterior_distribution_for_traps_effort_and_captures(
-        traps_df, initial_parameters_path.filename, "cat_eradication_traps"
-    )
-
-    _delete_uploaded_files(data_path.filename, initial_parameters_path.filename)
-
-    return JSONResponse(content=predictions.to_dict(orient="records"))
-
-
-@api.post("/compute_population_summary_of_captures_and_recruitment_model_for_cameras_and_traps")
-async def api_compute_population_summary_of_captures_and_recruitment_model_for_cameras_and_traps(
-    traps_file: UploadFile = File(...),
-    cameras_file: UploadFile = File(...),
-    initial_parameters_path: UploadFile = File(...),
-):
-    traps_effort_captures_buffer = BytesIO(await traps_file.read())
-    traps_effort_captures_df = pd.read_csv(traps_effort_captures_buffer)
-
-    cameras_effort_captures_buffer = BytesIO(await cameras_file.read())
-    cameras_effort_captures_df = pd.read_csv(cameras_effort_captures_buffer)
-
-    await write_uploaded_file(initial_parameters_path)
-    predictions = compute_posterior_distribution_for_traps_and_cameras_effort_and_captures(
-        traps_effort_captures_df,
-        cameras_effort_captures_df,
-        initial_parameters_path.filename,
-        "cat_eradication_traps_and_cameras",
-    )
-
-    _delete_uploaded_files(traps_file.filename, initial_parameters_path.filename)
-
-    return JSONResponse(content=predictions.to_dict(orient="records"))
 
 
 @api.post("/compute_eradication_bayesian_model_results")
