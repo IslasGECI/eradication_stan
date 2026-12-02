@@ -38,7 +38,8 @@ def test_api_compute_population_summary_of_captures_and_recruitment_model_for_ca
     assert response.status_code == 200
     content = response.json()
     expected_keys = set(["critical_effort", "N0", "r", "time_series"])
-    assert set(content[0]) < expected_keys
+    assert set(content) > expected_keys
+    gtt.assert_not_exist(remote_cameras_path)
     gtt.assert_not_exist(remote_traps_path)
     gtt.assert_not_exist(remote_initial_parameters_path)
     gtt.if_exist_remove("cat_eradication_traps_and_cameras")
