@@ -6,9 +6,28 @@ data {
   vector<lower=1>[T] cameras_effort;
 }
 transformed data {
-  real min_N = 1e-6;                               // Minimum allowed population size
-  real mean_traps_effort = mean(traps_effort);     // Minimum allowed traps effort
-  real mean_cameras_effort = mean(cameras_effort); // Minimum allowed cameras effort
+  real min_N = 1e-6;
+  vector[T] sorted_traps_effort = sort_asc(traps_effort);
+  vector[T] sorted_cameras_effort = sort_asc(cameras_effort);
+  real median_traps_effort;
+  real median_cameras_effort;
+  real min_accepted_traps_effort;
+  real min_accepted_cameras_effort;
+
+  if (T % 2 == 1) {
+    median_traps_effort = sorted_traps_effort[(T + 1) / 2];
+    median_cameras_effort = sorted_cameras_effort[(T + 1) / 2];
+  } else {
+    median_traps_effort = (
+      sorted_traps_effort[T / 2] + sorted_traps_effort[T / 2 + 1]
+    ) / 2;
+    median_cameras_effort = (
+      sorted_cameras_effort[T / 2] + sorted_cameras_effort[T / 2 + 1]
+    ) / 2;
+  }
+
+  min_accepted_traps_effort = fmin(mean(traps_effort), median_traps_effort);
+  min_accepted_cameras_effort = fmin(mean(cameras_effort), median_cameras_effort);
 }
 parameters {
   real<lower=70> N0;                      // Initial population size
@@ -34,16 +53,16 @@ transformed parameters {
         && captures[t]           < 1
         && detections[t - 1]     < 1
         && detections[t]         < 1
-        && traps_effort[t - 1]   > mean_traps_effort
-        && traps_effort[t]       > mean_traps_effort
-        && cameras_effort[t - 1] > mean_cameras_effort
-        && cameras_effort[t]     > mean_cameras_effort
+        && traps_effort[t - 1]   > min_accepted_traps_effort
+        && traps_effort[t]       > min_accepted_traps_effort
+        && cameras_effort[t - 1] > min_accepted_cameras_effort
+        && cameras_effort[t]     > min_accepted_cameras_effort
         && N[t + 1] < 1) {
       N[t + 1] = min_N;
     }
     // With too little effort, zero captures do not prove absence: keep at
     // least one individual alive.
-    if (traps_effort[t] <= mean_traps_effort) {
+    if (traps_effort[t] <= min_accepted_traps_effort) {
       N[t + 1] = fmax(N[t + 1] + 1, min_N + 1);
     }
     // Never let the population fall below the numerical floor.
