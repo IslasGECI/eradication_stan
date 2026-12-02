@@ -70,7 +70,8 @@ def test_api_compute_population_summary_of_captures_and_recruitment_model_for_tr
     response = client.post(**request)
     assert response.status_code == 200
     content = response.json()
-    assert "traps_q" in content[0]
+    expected_keys = set(["critical_effort", "N0", "r", "time_series"])
+    assert set(content) > expected_keys
     gtt.assert_not_exist(remote_data_path)
     gtt.assert_not_exist(remote_initial_parameters_path)
     gtt.if_exist_remove("cat_eradication_traps")
