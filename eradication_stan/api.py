@@ -12,6 +12,7 @@ from fastapi.responses import JSONResponse
 from pathlib import Path
 import pandas as pd
 from io import BytesIO
+from cat_data_tools import compute_posterior_summary_for_cameras_and_traps
 
 api = FastAPI()
 
@@ -50,9 +51,12 @@ async def api_compute_population_summary_of_captures_and_recruitment_model_for_c
         "cat_eradication_traps_and_cameras",
     )
 
+    summary = compute_posterior_summary_for_cameras_and_traps(
+        predictions, traps_effort_captures_df, cameras_effort_captures_df
+    )
     _delete_uploaded_files(traps_file.filename, initial_parameters_path.filename)
 
-    return JSONResponse(content=predictions.to_dict(orient="records"))
+    return JSONResponse(content=summary)
 
 
 async def read_csv_buffer(traps_file):
