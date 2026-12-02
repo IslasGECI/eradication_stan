@@ -3,6 +3,7 @@ from eradication_stan.run_predictions import run_predictions
 from eradication_stan.compute_absence_table import (
     compute_absence_table,
     compute_posterior_distribution_for_traps_effort_and_captures,
+    compute_posterior_distribution_for_traps_and_cameras_effort_and_captures,
 )
 
 from enum import StrEnum
@@ -57,6 +58,27 @@ async def api_compute_population_summary_of_captures_and_recruitment_model_for_t
     await write_uploaded_file(initial_parameters_path)
     predictions = compute_posterior_distribution_for_traps_effort_and_captures(
         traps_df, initial_parameters_path.filename, "cat_eradication_traps"
+    )
+
+    _delete_uploaded_files(data_path.filename, initial_parameters_path.filename)
+
+    return JSONResponse(content=predictions.to_dict(orient="records"))
+
+
+@api.post("/compute_population_summary_of_captures_and_recruitment_model_for_cameras_and_traps")
+async def api_compute_population_summary_of_captures_and_recruitment_model_for_cameras_and_traps(
+    data_path: UploadFile = File(...),
+    initial_parameters_path: UploadFile = File(...),
+):
+    effort_captures_buffer = BytesIO(await data_path.read())
+    effort_captures_df = pd.read_csv(effort_captures_buffer)
+
+    await write_uploaded_file(initial_parameters_path)
+    predictions = compute_posterior_distribution_for_traps_and_cameras_effort_and_captures(
+        effort_captures_df,
+        effort_captures_df,
+        initial_parameters_path.filename,
+        "cat_eradication_traps_and_cameras",
     )
 
     _delete_uploaded_files(data_path.filename, initial_parameters_path.filename)
