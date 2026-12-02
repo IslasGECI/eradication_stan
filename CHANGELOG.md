@@ -8,16 +8,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- `POST /compute_population_summary_of_captures_and_recruitment_model_for_traps` returns sampled population summaries for monthly trap-effort and capture records.
-- `POST /compute_absence_probability_table` returns a projected absence table with 95th-percentile population size and extinction probability from monthly trap-effort and capture records.
 
 ### Changed
 
+### Deprecated
+
 ### Fixed
-- `POST /write_eradication_bayesian_model_results` now treats two consecutive zero-capture periods with effort above 2000 and population below one as extinction, and keeps at least one individual alive when survey effort is low.
-- `POST /compute_eradication_bayesian_model_results` with `model_type=traps` now uses the same extinction and low-effort rules.
 
 ### Removed
+
+## [0.4.0] - 2026-12-02
+
+### Added
+- `POST /compute_population_summary_of_captures_and_recruitment_model_for_traps` returns a posterior summary for monthly trap-effort and capture records, including `N0`, `r`, `traps_q`, `critical_effort` and a population time series.
+- `POST /compute_population_summary_of_captures_and_recruitment_model_for_cameras_and_traps` returns a posterior summary from separate trap and camera CSV files, including `N0`, `r`, `traps_q`, `cameras_q`, `critical_effort` and a combined population time series.
+- `POST /compute_absence_probability_table` projects monthly trap-effort and capture records into a future absence table with 95th-percentile population size and extinction probability.
+
+### Deprecated
+- `POST /write_eradication_bayesian_model_results` is deprecated; use `POST /compute_population_summary_of_captures_and_recruitment_model_for_traps` instead. Responses include `Deprecation: true`.
+- `POST /compute_eradication_bayesian_model_results` is deprecated; use the traps or cameras-and-traps population summary endpoints instead. Responses include `Deprecation: true`.
+
+### Fixed
+- The trap and legacy eradication models now treat two consecutive zero-capture periods with effort above 2000 and population below one as extinction, while keeping at least one individual alive when survey effort is low.
+- `build_model()` now raises `RuntimeError` when a Stan model fails to build instead of ignoring the compilation failure.
 
 ## [0.3.0] - 2026-11-19
 
@@ -35,7 +48,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - First dummy entrypoint `write_eradication_bayesian_model_results`
 
-[unreleased]: https://github.com/IslasGECI/eradication_stan/compare/v0.3.0...HEAD
+[unreleased]: https://github.com/IslasGECI/eradication_stan/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/IslasGECI/eradication_stan/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/IslasGECI/eradication_stan/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/IslasGECI/eradication_stan/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/IslasGECI/eradication_stan/releases/tag/v0.1.0
