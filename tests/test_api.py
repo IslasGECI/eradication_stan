@@ -100,6 +100,7 @@ def test_api_write_eradication_bayesian_model_results():
     }
 
     response = client.post(**request)
+    assert "true" in response.headers["deprecation"]
     assert response.status_code == 200
     content = response.json()
     assert "r" in content[0]
@@ -135,6 +136,7 @@ def test_api_compute_eradication_bayesian_model_results():
     }
 
     response = client.post(**request)
+    assert "true" in response.headers["deprecation"]
     assert response.status_code == 200
     content = response.json()
     assert "traps_q" in content[0]
