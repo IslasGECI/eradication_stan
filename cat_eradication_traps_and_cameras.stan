@@ -5,6 +5,11 @@ data {
   vector<lower=1>[T] traps_effort;
   vector<lower=1>[T] cameras_effort;
 }
+transformed data {
+  real min_N = 1e-6;      // Minimum allowed population size
+  real min_traps_effort = 2000; // Minimum allowed traps effort
+  real min_cameras_effort = 3000; // Minimum allowed cameras effort
+}
 parameters {
   real<lower=70> N0;              // Initial population size
   real<lower=5e-2, upper=1> r;    // Natural growth rate
@@ -18,7 +23,33 @@ transformed parameters {
 
   N[1] = N0;
   for (t in 1 : (T - 1)) {
-    N[t + 1] = fmax(1e-6, N[t] * exp(r) - captures[t]);
+
+    N[t + 1] = N[t] * exp(r) - captures[t];
+
+    // If two consecutive periods have no captures and the next population
+    // falls below one, with effort above the minimum, treat the population
+    // as extinct.
+    if (t > 1
+        && captures[t - 1]       < 1
+        && captures[t]           < 1
+        && detections[t - 1]     < 1
+        && detections[t]         < 1
+        && traps_effort[t - 1]   > min_traps_effort
+        && traps_effort[t]       > min_traps_effort
+        && cameras_effort[t - 1] > min_cameras_effort
+        && cameras_effort[t]     > min_cameras_effort
+        && N[t + 1] < 1) {
+      N[t + 1] = min_N;
+    }
+    // With too little effort, zero captures do not prove absence: keep at
+    // least one individual alive.
+    if (traps_effort[t] <= min_traps_effort) {
+      N[t + 1] = fmax(N[t + 1] + 1, min_N + 1);
+    }
+    // Never let the population fall below the numerical floor.
+    if (N[t + 1] < min_N) {
+      N[t + 1] = min_N;
+    }
   }
 
   for (t in 1 : T) {
