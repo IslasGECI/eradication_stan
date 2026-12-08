@@ -4,6 +4,11 @@ import subprocess
 
 
 def run_predictions(model_path, data_path, initial_parameters, output_path):
+    seed = 42
+    return xxrun_predictions(model_path, data_path, initial_parameters, output_path, seed)
+
+
+def xxrun_predictions(model_path, data_path, initial_parameters, output_path, seed):
 
     command = [
         f"/workdir/{model_path}",
@@ -14,7 +19,7 @@ def run_predictions(model_path, data_path, initial_parameters, output_path):
         "output",
         f"file={output_path}",
         "random",
-        "seed=42",
+        f"seed={seed}",
     ]
     subprocess.run(command)
     predictions = pd.read_csv(output_path, comment="#")
