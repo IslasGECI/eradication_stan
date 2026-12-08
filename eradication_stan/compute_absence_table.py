@@ -6,7 +6,7 @@ from cat_data_tools import (
     transform_effort_captures_to_dict,
     transform_effort_and_captures_from_cameras_and_traps_to_dict,
 )
-from eradication_stan.run_predictions import run_predictions
+from eradication_stan.run_predictions import xxrun_predictions
 from eradication_stan.build_model import build_model
 
 
@@ -143,11 +143,13 @@ def compute_posterior_distribution_from_dict(
 
     stan_file = f"/workdir/{model_file}.stan"
     build_model(stan_file)
-    predictions = run_predictions(
+    seed = 42
+    predictions = xxrun_predictions(
         model_path=model_file,
         data_path=internal_json_path,
         initial_parameters=initial_parameters_filename,
         output_path=output_path,
+        seed=seed,
     )
     return predictions
 
