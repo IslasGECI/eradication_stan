@@ -11,6 +11,8 @@ The public interface is the FastAPI app exported as `api` from `eradication_stan
 - `Dockerfile` installs tooling, clones CmdStan recursively into `/opt/cmdstan`, runs `make build` there, then `make install` from `/workdir`.
 - `api.py`, `compute_absence_table.py` and `run_predictions.py` hardcode `/workdir` paths; `build_model.py` runs `make <stan_basename>` with `cwd="/opt/cmdstan"`.
 - Compiled Stan executables land beside their sources: `cat_eradication`, `cat_eradication_traps` and `cat_eradication_traps_and_cameras` in `/workdir`; `tests/data/cat_eradication_for_tests` is tracked with mode `100755`.
+- `run_predictions` receives `seed=42` at every call site, so identical inputs produce identical samples; the seed is not a request parameter.
+- `docker-compose.yml` defines `islasgeci` (runtime, built from `Dockerfile`) and `islasgeci_dev` (`Dockerfile.dev`, installs the opencode CLI and agent config) services.
 
 ## Verification
 
@@ -20,7 +22,7 @@ The public interface is the FastAPI app exported as `api` from `eradication_stan
 - `make tests` = `pytest --verbose tests`; `make coverage` = `setup install_dev` then `pytest --cov=eradication_stan --cov-report=xml` plus `coverage report --show-missing`; `make mutants` = `setup install_dev` then `mutmut run` (`paths_to_mutate = eradication_stan/`, `pytest_add_cli_args_test_selection = tests/`).
 - `make clean` removes `.*_cache`, module egg-info, both `__pycache__` trees, `mutants`, `coverage.xml` and the `cat_eradication` binary; it does not remove `cat_eradication_traps`, `cat_eradication_traps_and_cameras` or `internal_effort_captures_to_stan.json`.
 - `make format` = black at line length 100 on module and tests; `make all` = `check coverage mutants`.
-- `red`, `green` and `refactor` format, run `pytest --verbose ${tests_path}` with `tests_path = tests/test_compute_absence_table.py`, then commit on success or restore test/module files on failure, and finish with `chmod g+w -R .`.
+- `red`, `green` and `refactor` format, run `pytest --verbose ${tests_path}` with `tests_path = tests/test_api.py`, then commit on success or restore test/module files on failure, and finish with `chmod g+w -R .`.
 
 ## CI and release
 
@@ -32,4 +34,4 @@ The public interface is the FastAPI app exported as `api` from `eradication_stan
 
 - Package version lives in `eradication_stan/__init__.py` as `__version__`; version tags use `vX.Y.Z`.
 - Makefile targets encode commit messages with emoji prefixes: `🛑🧪 Fail tests`, `✅ Pass tests`, `♻️ Refactor`.
-- Upload-handling routes write uploads into the working directory under the uploaded filename and delete them after sampling; `/write_eradication_bayesian_model_results` and `/compute_eradication_bayesian_model_results` use `api_predictions.csv`, `compute_absence_table()` writes `internal_effort_captures_to_stan.json` (left behind) and `internal_distribution.csv` (deleted by `run_predictions`), and `/compute_population_summary_of_captures_and_recruitment_model_for_traps` reads `data_path.file` without writing it.
+- Upload-handling: `/write_eradication_bayesian_model_results` and `/compute_eradication_bayesian_model_results` write uploads under their uploaded filenames and remove them after sampling, using `api_predictions.csv`; the two population-summary endpoints take `traps_file`/`cameras_file` plus `initial_parameters_path`, write the init upload to `/workdir/temp_init.json`, and remove it after sampling; `compute_absence_table()` writes `internal_effort_captures_to_stan.json` (left behind) and `internal_distribution.csv` (deleted by `run_predictions`).

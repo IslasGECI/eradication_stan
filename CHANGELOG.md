@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 ### Changed
+- All analyses now use a fixed random seed, so repeated requests with the same inputs return identical samples.
 
 ### Deprecated
 
