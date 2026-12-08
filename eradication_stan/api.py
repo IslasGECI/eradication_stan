@@ -27,15 +27,25 @@ async def api_compute_population_summary_of_captures_and_recruitment_model_for_t
 ):
     traps_effort_captures_df = await read_csv_buffer(traps_file)
 
-    await write_uploaded_file(initial_parameters_path)
+    internal_initial_parameters_path = await write_internal_initial_parameters(
+        initial_parameters_path
+    )
     predictions = compute_posterior_distribution_for_traps_effort_and_captures(
-        traps_effort_captures_df, initial_parameters_path.filename, "cat_eradication_traps"
+        traps_effort_captures_df, internal_initial_parameters_path, "cat_eradication_traps"
     )
 
     summary = compute_posterior_summary_for_traps(predictions, traps_effort_captures_df)
     _delete_uploaded_files(traps_file.filename, initial_parameters_path.filename)
 
     return JSONResponse(content=summary)
+
+
+async def write_internal_initial_parameters(initial_parameters_path):
+    content = await initial_parameters_path.read()
+    internal_initial_parameters_path = "/workdir/init.json"
+    with open(internal_initial_parameters_path, "wb") as f:
+        f.write(content)
+    return internal_initial_parameters_path
 
 
 @api.post("/compute_population_summary_of_captures_and_recruitment_model_for_cameras_and_traps")
@@ -47,11 +57,13 @@ async def api_compute_population_summary_of_captures_and_recruitment_model_for_c
     traps_effort_captures_df = await read_csv_buffer(traps_file)
     cameras_effort_captures_df = await read_csv_buffer(cameras_file)
 
-    await write_uploaded_file(initial_parameters_path)
+    internal_initial_parameters_path = await write_internal_initial_parameters(
+        initial_parameters_path
+    )
     predictions = compute_posterior_distribution_for_traps_and_cameras_effort_and_captures(
         traps_effort_captures_df,
         cameras_effort_captures_df,
-        initial_parameters_path.filename,
+        internal_initial_parameters_path,
         "cat_eradication_traps_and_cameras",
     )
 

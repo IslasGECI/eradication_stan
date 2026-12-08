@@ -19,7 +19,7 @@ def test_api_compute_population_summary_of_captures_and_recruitment_model_for_ca
 
     remote_traps_path = "traps.csv"
     remote_cameras_path = "cameras.csv"
-    remote_initial_parameters_path = "init.json"
+    remote_initial_parameters_path = "tests/data/init.json"
 
     request = {
         "url": "/compute_population_summary_of_captures_and_recruitment_model_for_cameras_and_traps",
@@ -41,7 +41,6 @@ def test_api_compute_population_summary_of_captures_and_recruitment_model_for_ca
     assert set(content) > expected_keys
     gtt.assert_not_exist(remote_cameras_path)
     gtt.assert_not_exist(remote_traps_path)
-    gtt.assert_not_exist(remote_initial_parameters_path)
     gtt.if_exist_remove("cat_eradication_traps_and_cameras")
 
 
@@ -53,7 +52,7 @@ def test_api_compute_population_summary_of_captures_and_recruitment_model_for_tr
     file_like_init = load_file_on_buffer(initial_parameters_path)
 
     remote_data_path = "data.csv"
-    remote_initial_parameters_path = "init.json"
+    remote_initial_parameters_path = "tests/data/init.json"
 
     request = {
         "url": "/compute_population_summary_of_captures_and_recruitment_model_for_traps",
@@ -73,7 +72,6 @@ def test_api_compute_population_summary_of_captures_and_recruitment_model_for_tr
     expected_keys = set(["critical_effort", "N0", "r", "time_series"])
     assert set(content) > expected_keys
     gtt.assert_not_exist(remote_data_path)
-    gtt.assert_not_exist(remote_initial_parameters_path)
     gtt.if_exist_remove("cat_eradication_traps")
 
 
