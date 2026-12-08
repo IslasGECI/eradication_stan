@@ -1,4 +1,4 @@
-from eradication_stan.run_predictions import xxrun_predictions
+from eradication_stan.run_predictions import run_predictions
 
 import geci_test_tools as gtt
 import pandas as pd
@@ -9,7 +9,7 @@ def test_run_predictions():
     output_path = "predictions.csv"
     gtt.if_exist_remove(output_path)
     seed = 42
-    obtained = xxrun_predictions(
+    obtained = run_predictions(
         model_path="tests/data/cat_eradication_for_tests",
         data_path="tests/data/data.json",
         initial_parameters="tests/data/init.json",

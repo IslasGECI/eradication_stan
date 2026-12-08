@@ -3,12 +3,7 @@ from pathlib import Path
 import subprocess
 
 
-def run_predictions(model_path, data_path, initial_parameters, output_path):
-    seed = 42
-    return xxrun_predictions(model_path, data_path, initial_parameters, output_path, seed)
-
-
-def xxrun_predictions(model_path, data_path, initial_parameters, output_path, seed):
+def run_predictions(model_path, data_path, initial_parameters, output_path, seed):
 
     command = [
         f"/workdir/{model_path}",
