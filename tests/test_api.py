@@ -41,6 +41,7 @@ def test_api_compute_population_summary_of_captures_and_recruitment_model_for_ca
     assert set(content) > expected_keys
     gtt.assert_not_exist(remote_cameras_path)
     gtt.assert_not_exist(remote_traps_path)
+    gtt.assert_not_exist("/workdir/temp_init.json")
     gtt.if_exist_remove("cat_eradication_traps_and_cameras")
 
 
@@ -72,6 +73,7 @@ def test_api_compute_population_summary_of_captures_and_recruitment_model_for_tr
     expected_keys = set(["critical_effort", "N0", "r", "time_series"])
     assert set(content) > expected_keys
     gtt.assert_not_exist(remote_data_path)
+    gtt.assert_not_exist("/workdir/temp_init.json")
     gtt.if_exist_remove("cat_eradication_traps")
 
 

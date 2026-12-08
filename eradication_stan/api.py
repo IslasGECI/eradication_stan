@@ -35,14 +35,14 @@ async def api_compute_population_summary_of_captures_and_recruitment_model_for_t
     )
 
     summary = compute_posterior_summary_for_traps(predictions, traps_effort_captures_df)
-    _delete_uploaded_files(traps_file.filename, initial_parameters_path.filename)
+    _delete_uploaded_files(traps_file.filename, internal_initial_parameters_path)
 
     return JSONResponse(content=summary)
 
 
 async def write_internal_initial_parameters(initial_parameters_path):
     content = await initial_parameters_path.read()
-    internal_initial_parameters_path = "/workdir/init.json"
+    internal_initial_parameters_path = "/workdir/temp_init.json"
     with open(internal_initial_parameters_path, "wb") as f:
         f.write(content)
     return internal_initial_parameters_path
@@ -70,7 +70,7 @@ async def api_compute_population_summary_of_captures_and_recruitment_model_for_c
     summary = compute_posterior_summary_for_cameras_and_traps(
         predictions, traps_effort_captures_df, cameras_effort_captures_df
     )
-    _delete_uploaded_files(traps_file.filename, initial_parameters_path.filename)
+    _delete_uploaded_files(traps_file.filename, internal_initial_parameters_path)
 
     return JSONResponse(content=summary)
 
