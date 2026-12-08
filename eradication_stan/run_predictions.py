@@ -13,6 +13,8 @@ def run_predictions(model_path, data_path, initial_parameters, output_path):
         f"init={initial_parameters}",
         "output",
         f"file={output_path}",
+        "random",
+        "seed=42",
     ]
     subprocess.run(command)
     predictions = pd.read_csv(output_path, comment="#")
