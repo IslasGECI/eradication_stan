@@ -1,5 +1,5 @@
 from eradication_stan.build_model import build_model
-from eradication_stan.run_predictions import run_predictions
+from eradication_stan.run_predictions import xxrun_predictions
 from eradication_stan.compute_absence_table import (
     compute_absence_table,
     compute_posterior_distribution_for_traps_effort_and_captures,
@@ -107,11 +107,13 @@ async def api_write_eradication_bayesian_model_results(
     initial_parameters_filename = initial_parameters_path.filename
     model_path = "cat_eradication"
     output_path = "api_predictions.csv"
-    predictions = run_predictions(
+    seed = 42
+    predictions = xxrun_predictions(
         model_path=model_path,
         data_path=data_filename,
         initial_parameters=initial_parameters_filename,
         output_path=output_path,
+        seed=seed,
     )
 
     _delete_uploaded_files(data_filename, initial_parameters_filename)
@@ -148,11 +150,13 @@ async def api_compute_eradication_bayesian_model_results(
     data_filename = data_path.filename
     initial_parameters_filename = initial_parameters_path.filename
     output_path = "api_predictions.csv"
-    predictions = run_predictions(
+    seed = 42
+    predictions = xxrun_predictions(
         model_path=model_executable,
         data_path=data_filename,
         initial_parameters=initial_parameters_filename,
         output_path=output_path,
+        seed=seed,
     )
 
     _delete_uploaded_files(data_filename, initial_parameters_filename)
