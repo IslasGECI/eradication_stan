@@ -19,4 +19,6 @@ def test_run_predictions():
     assert isinstance(obtained, pd.DataFrame)
     expected_median_N0 = 554.9094150000001
     assert obtained["N0"].median() == expected_median_N0
+    expected_rows = 1000
+    assert len(obtained) == expected_rows
     gtt.assert_not_exist(output_path)

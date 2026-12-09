@@ -30,8 +30,6 @@ def test_compute_posterior_distribution():
     obtained = compute_posterior_distribution_for_traps_effort_and_captures(
         traps_effort_captures_df, initial_parameters_path, model_file
     )
-    expected_rows = 1000
-    assert len(obtained) == expected_rows
     expected_population_columns = 13
     obtained_population_columns = len(
         [column for column in obtained.columns if column.startswith("N.")]
@@ -45,8 +43,6 @@ def test_compute_posterior_distribution_for_traps_and_cameras_effort_and_capture
     obtained = compute_posterior_distribution_for_traps_and_cameras_effort_and_captures(
         traps_effort_captures_df, cameras_effort_captures_df, initial_parameters_path, model_file
     )
-    expected_rows = 1000
-    assert len(obtained) == expected_rows
     expected_columns = set(["traps_q", "cameras_q"])
     obtained_columns = set(obtained.columns)
     assert obtained_columns > expected_columns
