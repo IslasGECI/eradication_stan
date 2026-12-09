@@ -3,11 +3,12 @@ from pathlib import Path
 import subprocess
 
 
-def run_predictions(model_path, data_path, initial_parameters, output_path, seed):
+def run_predictions(model_path, data_path, initial_parameters, output_path, seed, num_chains):
 
     command = [
         f"/workdir/{model_path}",
         "sample",
+        f"num_chains={num_chains}",
         "data",
         f"file={data_path}",
         f"init={initial_parameters}",
