@@ -25,3 +25,15 @@ def test_run_predictions():
     expected_rows = num_samples * num_chains
     assert len(obtained) == expected_rows
     gtt.assert_not_exist(output_path)
+
+    obtained = run_predictions(
+        model_path="tests/data/cat_eradication_for_tests",
+        data_path="tests/data/data.json",
+        initial_parameters="tests/data/init.json",
+        output_path=output_path,
+        seed=seed,
+    )
+    assert isinstance(obtained, pd.DataFrame)
+    expected_rows = 4000
+    assert len(obtained) == expected_rows
+    gtt.assert_not_exist(output_path)
