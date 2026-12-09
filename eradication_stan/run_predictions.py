@@ -1,9 +1,10 @@
+import glob
 import pandas as pd
 from pathlib import Path
 import subprocess
 
 
-def run_predictions(model_path, data_path, initial_parameters, output_path, seed, num_chains):
+def run_predictions(model_path, data_path, initial_parameters, output_path, seed, num_chains=4):
 
     command = [
         f"/workdir/{model_path}",
@@ -18,6 +19,10 @@ def run_predictions(model_path, data_path, initial_parameters, output_path, seed
         f"seed={seed}",
     ]
     subprocess.run(command)
-    predictions = pd.read_csv(output_path, comment="#")
-    Path(str(output_path)).unlink()
+
+    outputs_basename = output_path.split(".")[0]
+    file_names = glob.glob(outputs_basename + "*.csv")
+    posterior_distributions = [pd.read_csv(file, comment="#") for file in file_names]
+    predictions = pd.concat(posterior_distributions)
+    [Path(str(file)).unlink() for file in file_names]
     return predictions
